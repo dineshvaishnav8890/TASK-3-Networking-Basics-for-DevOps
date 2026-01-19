@@ -1,0 +1,132 @@
+
+#  ip a      (  1️⃣ IP Addressing (Checking System IP) )
+
+#  ifconfig
+
+
+Observation
+
+The system has:
+
+Private IP Address (e.g., 192.168.x.x)
+
+Loopback Address: 127.0.0.1
+
+Network interface (e.g., eth0 or wlan0) is UP
+
+📌 Conclusion:
+IP address uniquely identifies a device on a network.
+
+
+
+2️⃣ Connectivity Test (Ping)
+
+
+#  ping 8.8.8.8
+
+
+Observation
+
+Packets sent and received successfully
+
+Low latency (~20–40 ms)
+
+No packet loss
+
+📌 Conclusion:
+ping checks network connectivity and latency using ICMP.
+
+
+
+3️⃣ Open Ports & Services
+
+
+#  ss -tuln
+#  netstat -tuln
+
+
+Observation
+
+Ports like:
+
+22 → SSH
+
+80 → HTTP (if web server installed)
+
+443 → HTTPS
+
+Shows listening services
+
+📌 Conclusion:
+Ports allow applications to communicate over the network.
+
+
+
+
+4️⃣ DNS Resolution
+
+#  nslookup google.com
+
+#  dig google.com
+
+
+
+Observation
+
+Domain resolved to multiple IP addresses
+
+DNS server responded successfully
+
+📌 Conclusion:
+DNS converts domain names → IP addresses.
+
+
+
+
+
+5️⃣ Network Path Tracing
+
+
+#  traceroute google.com
+
+
+
+
+Observation
+
+Displays multiple hops
+
+Shows routers between local machine and destination
+
+📌 Conclusion:
+traceroute helps identify network routing paths and delays.
+
+
+
+
+
+
+6️⃣ Simulating Network Failure
+
+Disable Network Interface
+#  sudo ip link set eth0 down
+
+
+
+Enable Again
+#  sudo ip link set eth0 up
+
+
+
+Observation
+
+Internet stops when interface is down
+
+Connectivity restores after enabling
+
+📌 Conclusion:
+Network interfaces control system connectivity.
+
+
+
+
